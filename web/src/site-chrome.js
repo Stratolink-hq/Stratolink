@@ -9,7 +9,8 @@ export function updateHeaderFooter() {
     header.inert = false;
     return;
   }
-  const offset = Math.max(0, Math.min(header.offsetHeight + 16, innerHeight - footer.getBoundingClientRect().top));
+  // A footer already in view on page load should only lift the header as the page scrolls.
+  const offset = Math.max(0, Math.min(scrollY, header.offsetHeight + 16, innerHeight - footer.getBoundingClientRect().top));
   header.style.setProperty('--header-offset', `${offset}px`);
   header.inert = offset >= header.offsetHeight;
   if (offset > 0) pageMenu.close();
