@@ -13,8 +13,12 @@
   --muted: #706c65;
   --rule: #d9d5cd;
   --gutter: clamp(20px, 2.2vw, 40px);
+  --header-height: 72px;
   --featured-radius: 28px;
   --post-image-radius: 24px;
+}
+@media (min-width: 768px) {
+  :root { --header-height: 100px; }
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); }
@@ -24,7 +28,7 @@ img { display: block; max-width: 100%; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip-link { position: fixed; top: 12px; left: 20px; padding: 10px 14px; background: var(--paper); z-index: 10; transform: translateY(-160%); }
 .skip-link:focus { transform: none; }
-.blog-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; padding: 14px var(--gutter); }
+.blog-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header-height); padding: 14px var(--gutter); }
 .wordmark { flex-shrink: 0; }
 .wordmark img { width: 130px; height: auto; filter: brightness(0); }
 .blog-header nav { display: flex; align-items: center; gap: clamp(20px, 2.7vw, 44px); font-size: 14px; }
@@ -196,7 +200,7 @@ img { display: block; max-width: 100%; }
 
 .article-grid::-webkit-scrollbar { display: none; }
 
-.blog-main { min-height: calc(100svh - 88px); outline: none; }
+.blog-main { min-height: calc(100svh - var(--header-height) - 16px); outline: none; }
 .blog-main + .article-footer { margin-top: 0; padding-top: 0; }
 .blog-main + .article-footer .footer-row { padding-top: 20px; }
 @media (max-width:700px) { .blog-main { min-height: calc(100svh - 72px); } }
